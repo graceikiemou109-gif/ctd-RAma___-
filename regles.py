@@ -127,11 +127,13 @@ def quand_paquet_bloque(paquet, recompense):
 #   on renvoie les crédits donnés au début de la vague (0 = rien)
 def quand_vague_commence(numero):
     credits = 0
-    if numero % 5 == 0:
+    if numero % 3 == 0:
         afficher("Attaque DDoS !", "danger")
         for i in range(10):
             envoyer("spam")
         credits = 20
+    if numéro % 5 == 0:
+        afficher("rançongiciel")
     return credits
 
 
@@ -173,7 +175,7 @@ def vague(numero):
             budget = budget - 20
         for i in range(numero - 3):
             envoyer("virus")
-    if numero == nombre_vagues:
+    if numero % 5 == 0:
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
