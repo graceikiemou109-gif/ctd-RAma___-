@@ -29,8 +29,8 @@ from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_
 # --- La partie ---
 plein_ecran = True          # True : le jeu s'ouvre en plein écran ; False : dans une fenêtre
 credits_depart = 200        # crédits pour acheter tes premières défenses
-vie_serveur = 30            # si elle tombe à 0, le serveur est compromis
-nombre_vagues = 20          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
+vie_serveur = 0            # si elle tombe à 0, le serveur est compromis
+nombre_vagues = 0          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
 difficulte = "normal"       # "facile", "normal", "difficile" ou "tres difficile" (un record pour chaque niveau)
 survie_renfort = 15         # mode survie : % de vie gagné par les paquets à chaque vague
 delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
@@ -127,7 +127,7 @@ def quand_paquet_bloque(paquet, recompense):
 #   on renvoie les crédits donnés au début de la vague (0 = rien)
 def quand_vague_commence(numero):
     credits = 0
-    if numero % 3 == 0:
+    if numero % 5 == 0:
         afficher("Attaque DDoS !", "danger")
         for i in range(10):
             envoyer("spam")
