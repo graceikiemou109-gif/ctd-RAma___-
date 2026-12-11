@@ -109,6 +109,8 @@ def quand_paquet_touche(defense, paquet, degats):
         degats = degats * 2
     elif defense == "firewall" and paquet == "virus":
         degats = degats / 2
+    elif defense == "firewall" and paquet == "chiffre":
+        degats = 0    
     return degats
 
 
@@ -161,6 +163,8 @@ def vague(numero):
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
+    if numero >= 6:
+        envoyer("chiffre")
 
 
 # =============================================================================
@@ -169,8 +173,8 @@ def vague(numero):
 # Crée autant de paquets (6 au plus) et de défenses (3 au plus) que tu veux.
 #
 # Un paquet malveillant : envoie-le ensuite dans vague() avec envoyer("identifiant")
-#   creer_paquet("identifiant", nom="...", vie=..., vitesse=..., attaque=..., recompense=...,
-#                couleur="...", forme="...")
+creer_paquet("chiffre", nom="Paquet chiffré", vie=80, vitesse=90, attaque=4, recompense=2,
+                couleur="rose", forme="cadenas")
 #   formes : "enveloppe" "ver" "virus" "cadenas" "bombe"
 #
 # Une défense : elle apparaît en bas de l'écran, sur la touche suivante (4, 5, 6)
@@ -190,7 +194,7 @@ creer_amelioration("ids", "B", nom="Sonde longue portée", prix=125, degats=25 ,
 # dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
 #
 # Exemple : enlève le # au début de la ligne pour l'essayer.
-# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
+creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
