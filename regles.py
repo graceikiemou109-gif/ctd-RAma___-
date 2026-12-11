@@ -28,7 +28,7 @@ from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_
 
 # --- La partie ---
 plein_ecran = True          # True : le jeu s'ouvre en plein écran ; False : dans une fenêtre
-credits_depart = 200        # crédits pour acheter tes premières défenses
+credits_depart = 300        # crédits pour acheter tes premières défenses
 vie_serveur = 0            # si elle tombe à 0, le serveur est compromis
 nombre_vagues = 0          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
 difficulte = "normal"       # "facile", "normal", "difficile" ou "tres difficile" (un record pour chaque niveau)
@@ -132,7 +132,7 @@ def quand_vague_commence(numero):
         for i in range(10):
             envoyer("spam")
         credits = 20
-    if numéro % 5 == 0:
+    if numero % 5 == 0:
         afficher("rançongiciel")
     return credits
 
