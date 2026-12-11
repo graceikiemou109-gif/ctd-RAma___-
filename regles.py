@@ -173,8 +173,6 @@ def vague(numero):
         while budget >= 20:
             envoyer("virus")
             budget = budget - 20
-        for i in range(numero - 3):
-            envoyer("virus")
     if numero % 5 == 0:
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
